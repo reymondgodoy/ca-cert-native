@@ -1,0 +1,19 @@
+name: certification
+on:
+  push:
+    branches: ["**"]
+permissions:
+  contents: read
+jobs:
+  certification-tests:
+    name: certification-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unit tests
+        run: python3 ci/check.py
+      - name: Order invariants
+        run: python3 ci/check.py ci/acceptance
