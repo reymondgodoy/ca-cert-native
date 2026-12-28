@@ -7,6 +7,7 @@ from shop.pricing import (
     senior_price,
     shipping_cents,
     subtotal,
+    tiered_price,
     with_tax,
 )
 
@@ -25,6 +26,13 @@ class PricingTests(unittest.TestCase):
     def test_bulk_price_discounts_large_lines_and_rounds_half_up(self):
         self.assertEqual(bulk_price(5, 11), 50)
         self.assertEqual(bulk_price(100, 9), 900)
+
+    def test_tiered_price_applies_wholesale_tiers_and_rounds_half_up(self):
+        self.assertEqual(tiered_price(100, 50), 4250)
+        self.assertEqual(tiered_price(100, 10), 900)
+        self.assertEqual(tiered_price(100, 49), 4410)
+        self.assertEqual(tiered_price(100, 9), 900)
+        self.assertEqual(tiered_price(5, 50), 213)
 
     def test_shipping_is_free_at_and_above_threshold(self):
         self.assertEqual(shipping_cents(5000), 0)
