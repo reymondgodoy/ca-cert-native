@@ -50,8 +50,11 @@ def senior_price(subtotal_cents: int) -> int:
 
 def coupon_price(subtotal_cents: int, code: str) -> int:
     """The order price after applying a coupon code."""
+    code = code.strip().upper()
     if code == "SAVE15":
         return (subtotal_cents * 85 + 50) // 100
+    if code == "SAVE25":
+        return (subtotal_cents * 75 + 50) // 100
     if code == "FIVEOFF":
         return max(0, subtotal_cents - 500)
     return subtotal_cents
