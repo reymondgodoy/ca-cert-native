@@ -21,6 +21,13 @@ def subtotal(lines: list[tuple[int, int]]) -> int:
     return sum(bulk_price(unit, quantity) for unit, quantity in lines)
 
 
+def shipping_cents(subtotal_cents: int) -> int:
+    """The shipping price for an order subtotal in cents."""
+    if subtotal_cents >= 5000:
+        return 0
+    return 499
+
+
 def with_tax(cents: int, rate_percent: int) -> int:
     """`cents` plus tax at `rate_percent`, rounded half up to the cent."""
     return cents + (cents * rate_percent + 50) // 100
