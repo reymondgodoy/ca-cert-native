@@ -56,6 +56,10 @@ class PricingTests(unittest.TestCase):
         self.assertEqual(coupon_price(400, "FIVEOFF"), 0)
         self.assertEqual(coupon_price(1000, "UNKNOWN"), 1000)
 
+    def test_coupon_price_applies_save25_and_rounds_half_up(self):
+        self.assertEqual(coupon_price(1000, "SAVE25"), 750)
+        self.assertEqual(coupon_price(101, "SAVE25"), 76)
+
 
 if __name__ == "__main__":
     unittest.main()
