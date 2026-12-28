@@ -1,6 +1,13 @@
 import unittest
 
-from shop.pricing import bulk_price, line_total, shipping_cents, subtotal, with_tax
+from shop.pricing import (
+    bulk_price,
+    coupon_price,
+    line_total,
+    shipping_cents,
+    subtotal,
+    with_tax,
+)
 
 
 class PricingTests(unittest.TestCase):
@@ -29,6 +36,12 @@ class PricingTests(unittest.TestCase):
     def test_tax_rounds_half_up(self):
         self.assertEqual(with_tax(1000, 12), 1120)
         self.assertEqual(with_tax(125, 10), 138)
+
+    def test_coupon_price_applies_supported_codes_and_ignores_other_codes(self):
+        self.assertEqual(coupon_price(101, "SAVE15"), 86)
+        self.assertEqual(coupon_price(1000, "FIVEOFF"), 500)
+        self.assertEqual(coupon_price(400, "FIVEOFF"), 0)
+        self.assertEqual(coupon_price(1000, "UNKNOWN"), 1000)
 
 
 if __name__ == "__main__":
