@@ -32,3 +32,12 @@ def with_tax(cents: int, rate_percent: int) -> int:
     """`cents` plus tax at `rate_percent`, rounded half up to the cent."""
     return cents + (cents * rate_percent + 50) // 100
 
+
+def coupon_price(subtotal_cents: int, code: str) -> int:
+    """The order price after applying a coupon code."""
+    if code == "SAVE15":
+        return (subtotal_cents * 85 + 50) // 100
+    if code == "FIVEOFF":
+        return max(0, subtotal_cents - 500)
+    return subtotal_cents
+
