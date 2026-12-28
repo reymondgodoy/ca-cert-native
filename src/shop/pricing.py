@@ -26,9 +26,17 @@ def tiered_price(unit_cents: int, quantity: int) -> int:
     return (total * 85 + 50) // 100
 
 
+def wholesale_price(unit_cents: int, quantity: int) -> int:
+    """The line price with a 20% discount for 200 or more items."""
+    total = line_total(unit_cents, quantity)
+    if quantity < 200:
+        return tiered_price(unit_cents, quantity)
+    return (total * 80 + 50) // 100
+
+
 def subtotal(lines: list[tuple[int, int]]) -> int:
     """The sum of every (unit_cents, quantity) line."""
-    return sum(tiered_price(unit, quantity) for unit, quantity in lines)
+    return sum(wholesale_price(unit, quantity) for unit, quantity in lines)
 
 
 def shipping_cents(subtotal_cents: int) -> int:
