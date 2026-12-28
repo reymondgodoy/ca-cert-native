@@ -4,6 +4,7 @@ from shop.pricing import (
     bulk_price,
     coupon_price,
     line_total,
+    senior_price,
     shipping_cents,
     subtotal,
     with_tax,
@@ -36,6 +37,10 @@ class PricingTests(unittest.TestCase):
     def test_tax_rounds_half_up(self):
         self.assertEqual(with_tax(1000, 12), 1120)
         self.assertEqual(with_tax(125, 10), 138)
+
+    def test_senior_price_discounts_by_7_5_percent_and_rounds_half_up(self):
+        self.assertEqual(senior_price(1000), 925)
+        self.assertEqual(senior_price(20), 19)
 
     def test_coupon_price_applies_supported_codes_and_ignores_other_codes(self):
         self.assertEqual(coupon_price(101, "SAVE15"), 86)
