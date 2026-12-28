@@ -33,6 +33,11 @@ def with_tax(cents: int, rate_percent: int) -> int:
     return cents + (cents * rate_percent + 50) // 100
 
 
+def senior_price(subtotal_cents: int) -> int:
+    """The order price for a senior, with a 7.5% discount."""
+    return (subtotal_cents * 925 + 500) // 1000
+
+
 def coupon_price(subtotal_cents: int, code: str) -> int:
     """The order price after applying a coupon code."""
     if code == "SAVE15":
