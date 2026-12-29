@@ -1,6 +1,13 @@
 """Order pricing: line totals, discounts and tax, in integer cents."""
 
 
+def format_cents(cents: int) -> str:
+    """Format an integer cent amount as a dollar string."""
+    amount = abs(cents)
+    formatted = f"${amount // 100}.{amount % 100:02d}"
+    return f"-{formatted}" if cents < 0 else formatted
+
+
 def line_total(unit_cents: int, quantity: int) -> int:
     """The price of one order line."""
     if quantity < 0:
