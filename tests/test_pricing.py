@@ -3,6 +3,7 @@ import unittest
 from shop.pricing import (
     bulk_price,
     coupon_price,
+    format_cents,
     gift_wrap_cents,
     line_total,
     senior_price,
@@ -15,6 +16,12 @@ from shop.pricing import (
 
 
 class PricingTests(unittest.TestCase):
+    def test_format_cents_shows_dollars_with_two_decimals_and_negative_sign(self):
+        self.assertEqual(format_cents(0), "$0.00")
+        self.assertEqual(format_cents(1234), "$12.34")
+        self.assertEqual(format_cents(5), "$0.05")
+        self.assertEqual(format_cents(-150), "-$1.50")
+
     def test_line_total(self):
         self.assertEqual(line_total(250, 4), 1000)
 
