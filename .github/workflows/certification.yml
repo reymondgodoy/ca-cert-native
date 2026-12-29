@@ -1,5 +1,6 @@
 name: certification
 on:
+  workflow_dispatch:
   push:
     branches: ["**"]
 permissions:
@@ -17,3 +18,11 @@ jobs:
         run: python3 ci/check.py
       - name: Order invariants
         run: python3 ci/check.py ci/acceptance
+  release-notes:
+    name: release-notes
+    # Release notes are drafted only when a maintainer starts the workflow by hand.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "drafting release notes"
