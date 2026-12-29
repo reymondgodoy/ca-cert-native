@@ -46,6 +46,13 @@ def shipping_cents(subtotal_cents: int) -> int:
     return 499
 
 
+def gift_wrap_cents(item_count: int) -> int:
+    """The gift-wrapping price for the number of wrapped items."""
+    if item_count < 0:
+        raise ValueError("item_count must not be negative")
+    return min(item_count * 150, 1000)
+
+
 def with_tax(cents: int, rate_percent: int) -> int:
     """`cents` plus tax at `rate_percent`, rounded half up to the cent."""
     return cents + (cents * rate_percent + 50) // 100
